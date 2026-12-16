@@ -27,11 +27,26 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.app_service_slot_virtual_network_swift_connections : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.app_service_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.app_service_slot_virtual_network_swift_connections : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.subnet_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.app_service_slot_virtual_network_swift_connections : (
         can(regex("^[0-9a-zA-Z-]{1,60}$", v.slot_name))
       )
     ])
     error_message = "[from validate.AppServiceName: must match ^[0-9a-zA-Z-]{1,60}$]"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
